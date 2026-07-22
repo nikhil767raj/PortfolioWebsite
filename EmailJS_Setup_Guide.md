@@ -42,28 +42,19 @@ This message was sent through your portfolio contact form.
 1. Go to "Account" → "General" in your EmailJS dashboard
 2. Find your **Public Key** (e.g., "abcD_efGhI123456789")
 
-## Step 5: Update Your HTML File
+## Step 5: Configure Environment Variables
 
-Replace these placeholders in your `index.html` file:
+Copy `.env.example` to `.env` in the project root and fill in your values:
 
-```javascript
-// Line 477: Replace YOUR_PUBLIC_KEY
-emailjs.init("YOUR_ACTUAL_PUBLIC_KEY_HERE");
-
-// Line 502: Replace YOUR_SERVICE_ID and YOUR_TEMPLATE_ID
-emailjs.send(
-  "YOUR_ACTUAL_SERVICE_ID_HERE",
-  "YOUR_ACTUAL_TEMPLATE_ID_HERE",
-  templateParams
-);
+```
+VITE_EMAILJS_PUBLIC_KEY=your_public_key_here
+VITE_EMAILJS_SERVICE_ID=your_service_id_here
+VITE_EMAILJS_TEMPLATE_ID=your_template_id_here
 ```
 
-## Example:
-
-```javascript
-emailjs.init("abcD_efGhI123456789");
-emailjs.send(service_o3wrvgu, template_zcepn4b, templateParams);
-```
+`.env` is gitignored, so your keys stay out of version control. Restart the
+Vite dev server after changing these values. If you deploy the site, add the
+same three variables to your hosting provider's environment variable settings.
 
 ## Step 6: Test Your Form
 
